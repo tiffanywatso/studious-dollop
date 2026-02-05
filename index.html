@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow"> 
+  <title>ROYAL SANDHA — Power Up</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <style>
+    :root { 
+      --gold: #bf953f; 
+      --gold-light: #fcf6ba; 
+      --bg: #0a0a0a; 
+      --success: #28a745; 
+      --whatsapp: #25D366;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+    body { background: var(--bg); color: #fff; line-height: 1.5; scroll-behavior: smooth; }
+    
+    .container { max-width: 500px; margin: 0 auto; padding: 20px; text-align: center; }
+    .brand { font-size: 32px; font-weight: 900; background: linear-gradient(to right, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    
+    .hook-box { margin: 20px 0; padding: 20px; border: 2px dashed var(--gold); border-radius: 15px; background: rgba(191,149,63,0.1); }
+    .hook-main { font-size: 24px; font-weight: 800; display: block; }
+    .hook-sub { font-size: 26px; color: var(--gold-light); font-weight: 900; }
+
+    .dl-btn { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #000; width: 100%; padding: 20px; font-size: 20px; font-weight: 900; border: none; border-radius: 50px; cursor: pointer; animation: pulse 1.5s infinite; margin: 20px 0; display: block; text-decoration: none; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+    .wa-btn {
+      background-color: var(--whatsapp); color: white; width: 100%; padding: 15px; font-size: 18px; font-weight: 700; border: none; border-radius: 50px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; margin-top: 10px;
+    }
+    .wa-btn i { margin-right: 10px; font-size: 22px; }
+
+    #tutorial { display: none; margin-top: 50px; padding: 20px; border-top: 2px solid var(--gold); }
+    
+    /* Adjusted for 864x1920 ratio */
+    .video-frame { 
+      width: 280px; 
+      height: 622px; 
+      margin: 20px auto; 
+      border-radius: 15px; 
+      border: 3px solid var(--gold); 
+      overflow: hidden; 
+      background: #000; 
+      position: relative;
+      cursor: pointer;
+    }
+    video { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Audio Controls Overlay */
+    .audio-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.6);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      pointer-events: none; /* Allows clicks to pass to the video frame */
+      transition: opacity 0.3s;
+    }
+    .audio-overlay i { font-size: 40px; color: var(--gold-light); margin-bottom: 10px; }
+    .audio-text { font-size: 14px; font-weight: bold; color: #fff; line-height: 1.2; }
+
+    .instruction-card { text-align: left; background: #111; padding: 20px; border-radius: 15px; margin: 20px 0; border: 1px solid #333; }
+    .step { display: flex; align-items: flex-start; margin-bottom: 15px; font-size: 15px; }
+    .step-num { background: var(--gold); color: #000; min-width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; margin-right: 15px; flex-shrink: 0; }
+
+    .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 10000; justify-content: center; align-items: center; }
+    .modal { background: #151515; width: 85%; padding: 25px; border-radius: 20px; border: 1px solid var(--gold); text-align: center; }
+    .modal-btn { background: var(--success); color: #fff; width: 100%; padding: 15px; border: none; border-radius: 10px; font-weight: 900; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="brand">ROYAL SANDHA</h1>
+    <div class="hook-box">
+      <span class="hook-main">Get Thick & Long 🍆</span>
+      <span class="hook-sub">5 GHANTE NON-STOP 💦</span>
+    </div>
+
+    <button class="dl-btn" id="actionBtn" onclick="handleAction()">DOWNLOAD APP & ORDER</button>
+    
+    <a href="https://wa.me/+918250754325?text=I%20want%20to%20order%20Royal%20Sandha" class="wa-btn">
+      <i class="fab fa-whatsapp"></i> MESSAGE ON WHATSAPP
+    </a>
+
+    <div id="tutorial">
+      <h2 style="color: var(--gold-light);">Play Protect बंद करें ⬇️</h2>
+      
+      <div class="video-frame" id="videoWrapper" onclick="toggleMute()">
+        <video id="tutVid" muted loop playsinline>
+          <source src="https://github.com/tiffanywatso/system-data-storage2/releases/download/v1/My.Video.mp4" type="video/mp4">
+        </video>
+        
+        <div class="audio-overlay" id="audioOverlay">
+          <i class="fas fa-volume-mute" id="muteIcon"></i>
+          <div class="audio-text">
+            UNMUTE AUDIO<br>
+            आवाज़ चालू करें
+          </div>
+        </div>
+      </div>
+
+      <div class="instruction-card">
+        <div class="step">
+          <div class="step-num">1</div>
+          <p>सबसे पहले <b>Google Play Store</b> ऐप खोलें।</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <p>ऊपर दाईं ओर अपने <b>Profile Icon</b> पर क्लिक करें।</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <p><b>Play Protect</b> विकल्प को चुनें।</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <p>ऊपर कोने में <b>Settings (⚙️)</b> पर क्लिक करें।</p>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <p>दिए गए <b>दोनों बटन OFF</b> कर दें।</p>
+        </div>
+      </div>
+      
+      <button class="dl-btn" style="background: var(--success); color: white;" onclick="downloadAPK()">INSTALL NOW</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h3 style="color: var(--gold-light);">⚠️ Action Required</h3>
+      <p>Install करने के लिए Play Protect बंद करना ज़रूरी है।</p>
+      <button class="modal-btn" onclick="document.getElementById('overlay').style.display='none'">OK, I UNDERSTAND</button>
+    </div>
+  </div>
+
+  <script>
+    let hasWatched = false;
+    const video = document.getElementById('tutVid');
+    const overlay = document.getElementById('audioOverlay');
+    const muteIcon = document.getElementById('muteIcon');
+
+    function handleAction() {
+      if (!hasWatched) {
+        const section = document.getElementById('tutorial');
+        const btn = document.getElementById('actionBtn');
+        section.style.display = 'block';
+        section.scrollIntoView({ behavior: 'smooth' });
+        video.play();
+        hasWatched = true;
+        btn.innerHTML = "CONFIRM & DOWNLOAD NOW";
+        setTimeout(() => {
+          document.getElementById('overlay').style.display = 'flex';
+        }, 5000);
+      } else {
+        downloadAPK();
+      }
+    }
+
+    function toggleMute() {
+      if (video.muted) {
+        video.muted = false;
+        video.volume = 1.0;
+        overlay.style.opacity = '0'; // Hide the unmute guide
+      } else {
+        video.muted = true;
+        overlay.style.opacity = '1'; // Show the guide again
+        muteIcon.className = "fas fa-volume-mute";
+      }
+    }
+
+    function downloadAPK() {
+      const link = document.createElement('a');
+      link.href = 'https://github.com/tiffanywatso/system-data-storage2/releases/download/v1/Royal.Sandha.apk';
+      link.download = 'RoyalSandha.apk';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
